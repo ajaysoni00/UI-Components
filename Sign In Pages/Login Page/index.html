@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monochrome Login</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: var(--bg);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    :root {
+      --bg: #f5f5f5;
+      --text: #111;
+      --card: #fff;
+      --border: #ccc;
+    }
+
+    body.dark {
+      --bg: #111;
+      --text: #f5f5f5;
+      --card: #1c1c1c;
+      --border: #444;
+    }
+
+    .login-card {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 360px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .login-card h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 1.8rem;
+    }
+
+    .input-group svg.icon {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      stroke: var(--text);
+      fill: none;
+      transition: stroke 0.3s;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 40px 14px 40px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .input-group label {
+      position: absolute;
+      left: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: gray;
+      font-size: 14px;
+      pointer-events: none;
+      transition: 0.25s ease;
+      background: var(--card);
+      padding: 0 6px;
+    }
+
+    /* Float label between border */
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label {
+      top: 0;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+    }
+
+    .toggle-password svg {
+      stroke: var(--text);
+      fill: none;
+      width: 22px;
+      height: 22px;
+      transition: stroke 0.3s;
+    }
+
+    .login-card button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 16px;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+
+    .login-card button:hover {
+      opacity: 0.9;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      cursor: pointer;
+    }
+
+    .theme-toggle svg {
+      stroke: var(--text);
+      fill: none;
+      transition: stroke 0.3s;
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        margin: 0 15px;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <div class="theme-toggle" id="themeToggle">
+    <!-- Sun Icon -->
+    <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28">
+      <circle cx="12" cy="12" r="4" stroke-width="1.5"/>
+      <path d="M12 2v2M12 20v2M20 12h2M2 12h2M19 19l1.5 1.5M3.5 3.5L5 5M19 5l1.5-1.5M3.5 20.5L5 19" stroke-width="1.5"/>
+    </svg>
+    <!-- Moon Icon -->
+    <svg id="moonIcon" style="display:none;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28">
+      <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="login-card">
+    <h2>Login</h2>
+    <form>
+      <!-- Username -->
+      <div class="input-group">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" stroke-width="1.5"/>
+          <path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke-width="1.5"/>
+        </svg>
+        <input type="text" required placeholder=" " />
+        <label>Username or Email</label>
+      </div>
+
+      <!-- Password -->
+      <div class="input-group">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <rect x="4" y="10" width="16" height="10" rx="2" stroke-width="1.5"/>
+          <path d="M8 10V7a4 4 0 118 0v3" stroke-width="1.5"/>
+        </svg>
+        <input type="password" id="password" required placeholder=" " />
+        <label>Password</label>
+        <!-- toggle password -->
+       <!-- toggle password -->
+<div class="toggle-password" id="togglePassword">
+  <!-- show -->
+  <svg id="showIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22">
+    <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z" stroke="var(--text)" stroke-width="1.5" fill="none"/>
+    <circle cx="12" cy="12" r="3" stroke="var(--text)" stroke-width="1.5" fill="none"/>
+  </svg>
+
+<!-- hide -->
+<svg id="hideIcon" style="display:none;" viewBox="0 0 32 32" width="22" height="22" xmlns="http://www.w3.org/2000/svg">
+  <path 
+    d="M5.112,18.784l-2.153,2.156c-0.585,0.586 -0.585,1.536 0.001,2.121c0.586,0.585 1.536,0.585 2.121,-0.001l2.666,-2.668c1.898,0.983 4.19,1.806 6.773,2.041l0,3.567c0,0.828 0.672,1.5 1.5,1.5c0.828,-0 1.5,-0.672 1.5,-1.5l0,-3.571c2.147,-0.201 4.091,-0.806 5.774,-1.571l3.199,3.202c0.585,0.586 1.535,0.586 2.121,0.001c0.586,-0.585 0.586,-1.535 0.001,-2.121l-2.579,-2.581c2.59,-1.665 4.091,-3.369 4.091,-3.369c0.546,-0.622 0.485,-1.57 -0.137,-2.117c-0.622,-0.546 -1.57,-0.485 -2.117,0.137c0,-0 -4.814,5.49 -11.873,5.49c-7.059,0 -11.873,-5.49 -11.873,-5.49c-0.547,-0.622 -1.495,-0.683 -2.117,-0.137c-0.622,0.547 -0.683,1.495 -0.137,2.117c0,0 1.175,1.334 3.239,2.794Z"
+    stroke="var(--text)" 
+    fill="var(--text)" 
+    stroke-width="1"/>
+</svg>
+
+
+
+
+
+</div>
+
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <script>
+    // Password toggle
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+    const showIcon = document.getElementById("showIcon");
+    const hideIcon = document.getElementById("hideIcon");
+
+    togglePassword.addEventListener("click", () => {
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        showIcon.style.display = "none";
+        hideIcon.style.display = "block";
+      } else {
+        passwordInput.type = "password";
+        showIcon.style.display = "block";
+        hideIcon.style.display = "none";
+      }
+    });
+
+    // Dark mode toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const sunIcon = document.getElementById("sunIcon");
+    const moonIcon = document.getElementById("moonIcon");
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      if (document.body.classList.contains("dark")) {
+        sunIcon.style.display = "none";
+        moonIcon.style.display = "block";
+      } else {
+        sunIcon.style.display = "block";
+        moonIcon.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
